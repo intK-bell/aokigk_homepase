@@ -525,6 +525,7 @@
       };
       window.addEventListener('scroll', scheduleStageUpdate, { passive: true });
       window.addEventListener('resize', refreshStage);
+      window.visualViewport?.addEventListener('resize', scheduleStageUpdate, { passive: true });
       refreshStage();
     }
   </script>
