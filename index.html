@@ -52,16 +52,10 @@
       letter-spacing: .11em;
     }
     .brand-mark {
-      width: 34px;
-      aspect-ratio: 1;
-      display: grid;
-      place-items: center;
-      border: 1px solid rgb(228 185 104 / .68);
-      border-radius: 50%;
-      color: var(--gold);
-      font-family: Georgia, serif;
-      font-size: 17px;
-      letter-spacing: 0;
+      display: block;
+      width: 48px;
+      height: 32px;
+      object-fit: contain;
     }
     .top-note { margin: 0; color: var(--muted); font-size: 12px; letter-spacing: .08em; }
 
@@ -182,7 +176,7 @@
   <header>
     <div class="page topbar">
       <a class="brand" href="index.html" aria-label="あおき業務企画 ホーム">
-        <span class="brand-mark" aria-hidden="true">A</span>
+        <img class="brand-mark" src="assset/favicon.webp" alt="">
         <span>あおき業務企画</span>
       </a>
       <p class="top-note">IDEAS INTO IMPACT</p>
