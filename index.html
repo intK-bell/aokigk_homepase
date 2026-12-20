@@ -83,7 +83,7 @@
     }
     .intro-copy { max-width: 560px; margin: 21px 0 0; color: var(--muted); font-size: 15px; line-height: 2; }
 
-    .businesses { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+    .businesses { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
     .business-card {
       position: relative;
       min-height: 330px;
@@ -167,6 +167,11 @@
       .footer-inner { align-items: flex-start; flex-direction: column; justify-content: center; padding: 20px 0; }
     }
 
+    @media (min-width: 701px) and (max-width: 980px) {
+      .businesses { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .business-card:last-child { grid-column: 1 / -1; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
     }
@@ -200,13 +205,22 @@
         <span class="card-bottom"><span class="card-link">九州うまか手帖を見る</span><span class="card-arrow" aria-hidden="true">↗</span></span>
       </a>
 
-      <a class="business-card" href="https://business-alchemist.bellend-loves-old-skool.workers.dev/" target="_blank" rel="noopener noreferrer" aria-label="Business Alchemistを見る（新しいタブで開きます）">
+      <a class="business-card" href="https://businessalchemist.aokigk.com/" target="_blank" rel="noopener noreferrer" aria-label="Business Alchemistを見る（新しいタブで開きます）">
         <div>
           <p class="card-kicker">IDEA · BUSINESS · ALCHEMY</p>
           <h2>Business Alchemist</h2>
           <p class="card-description">新規事業の構想から、プロトタイプづくりと実証まで。アイデアを事業のかたちに。</p>
         </div>
         <span class="card-bottom"><span class="card-link">事業について見る</span><span class="card-arrow" aria-hidden="true">↗</span></span>
+      </a>
+
+      <a class="business-card" href="https://ph4k.aokigk.com/landing" target="_blank" rel="noopener noreferrer" aria-label="PH4Kを見る（新しいタブで開きます）">
+        <div>
+          <p class="card-kicker">PH4K · SERVICE</p>
+          <h2>PH4K</h2>
+          <p class="card-description">PH4Kのサービス内容や特徴をご覧いただけます。</p>
+        </div>
+        <span class="card-bottom"><span class="card-link">サービスを見る</span><span class="card-arrow" aria-hidden="true">↗</span></span>
       </a>
     </section>
   </main>

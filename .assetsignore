@@ -1,4 +1,5 @@
 .git/
+.wrangler/
 docs/
 .DS_Store
 .ignore
