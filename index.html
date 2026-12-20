@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#11131c">
-  <meta name="description" content="あおき業務企画の事業をご紹介します。九州うまか手帖とBusiness Alchemistをご覧ください。">
+  <meta name="description" content="あおき業務企画の事業をご紹介します。九州うまか手帖、Business Alchemist、写真監査、居場所マップをご覧ください。">
   <link rel="icon" type="image/webp" href="assset/favicon.webp">
   <title>あおき業務企画 | 事業案内</title>
   <style>
@@ -83,7 +83,7 @@
     }
     .intro-copy { max-width: 560px; margin: 21px 0 0; color: var(--muted); font-size: 15px; line-height: 2; }
 
-    .businesses { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .businesses { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
     .business-card {
       position: relative;
       min-height: 410px;
@@ -170,7 +170,6 @@
 
     @media (min-width: 701px) and (max-width: 980px) {
       .businesses { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .business-card:last-child { grid-column: 1 / -1; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -225,6 +224,16 @@
           <p class="card-description">PH4Kのサービス内容や特徴をご覧いただけます。</p>
         </div>
         <span class="card-bottom"><span class="card-link">サービスを見る</span><span class="card-arrow" aria-hidden="true">↗</span></span>
+      </a>
+
+      <a class="business-card" href="https://ibasho.aokigk.com/" target="_blank" rel="noopener noreferrer" aria-label="居場所マップを見る（新しいタブで開きます）">
+        <div>
+          <p class="card-kicker">地域の居場所づくり</p>
+          <img class="card-image" src="assset/ibasho-map-logo.png" alt="人と地域のアイコンと『居場所マップ』のロゴ">
+          <h2>居場所マップ</h2>
+          <p class="card-description">大田区調布地区の居場所情報を地図でつなぎ、地域の人と一緒に育てます。</p>
+        </div>
+        <span class="card-bottom"><span class="card-link">居場所マップを見る</span><span class="card-arrow" aria-hidden="true">↗</span></span>
       </a>
     </section>
   </main>
