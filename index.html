@@ -86,7 +86,7 @@
     .businesses { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
     .business-card {
       position: relative;
-      min-height: 330px;
+      min-height: 410px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -116,6 +116,7 @@
     .business-card:hover { transform: translateY(-5px); border-color: rgb(228 185 104 / .64); background-color: rgb(255 255 255 / .045); }
     .business-card:hover::before { transform: scale(1.08); }
     .card-kicker { margin: 0 0 17px; color: var(--gold); font-size: 10px; font-weight: 700; letter-spacing: .2em; }
+    .card-image { width: 100%; height: 142px; display: block; object-fit: contain; margin: 8px 0 14px; }
     .business-card h2 {
       max-width: 14em;
       margin: 0;
@@ -163,7 +164,7 @@
       main { padding: 72px 0 76px; }
       .intro { margin-bottom: 34px; }
       .businesses { grid-template-columns: 1fr; gap: 14px; }
-      .business-card { min-height: 280px; padding: 30px 27px; }
+      .business-card { min-height: 360px; padding: 30px 27px; }
       .footer-inner { align-items: flex-start; flex-direction: column; justify-content: center; padding: 20px 0; }
     }
 
@@ -199,6 +200,7 @@
       <a class="business-card" href="https://kyushu-umaka.com/" target="_blank" rel="noopener noreferrer" aria-label="九州うまか手帖を見る（新しいタブで開きます）">
         <div>
           <p class="card-kicker">九州うまか手帖</p>
+          <img class="card-image" src="assset/kyushu-umaka-ichii-taicho.png" alt="いちごのいっちー隊長。旗を持ち、焼き魚を掲げたキャラクター">
           <h2>九州うまか</h2>
           <p class="card-description">九州のうまいものを訪ねて、土地の魅力と作り手の想いを届ける手帖。</p>
         </div>
@@ -208,6 +210,7 @@
       <a class="business-card" href="https://businessalchemist.aokigk.com/" target="_blank" rel="noopener noreferrer" aria-label="Business Alchemistを見る（新しいタブで開きます）">
         <div>
           <p class="card-kicker">Business Alchemist</p>
+          <img class="card-image" src="assset/business-alchemist-sticker.png" alt="Business Alchemistのフラスコとキューブのステッカー">
           <h2>Business Alchemist</h2>
           <p class="card-description">新規事業の構想から、プロトタイプづくりと実証まで。アイデアを事業のかたちに。</p>
         </div>
@@ -217,6 +220,7 @@
       <a class="business-card" href="https://ph4k.aokigk.com/landing" target="_blank" rel="noopener noreferrer" aria-label="PH4Kを見る（新しいタブで開きます）">
         <div>
           <p class="card-kicker">写真監査</p>
+          <img class="card-image" src="assset/ph4k-photo-audit.png" alt="Cong Container Logのロゴ。コンテナを記録するサービス">
           <h2>PH4K</h2>
           <p class="card-description">PH4Kのサービス内容や特徴をご覧いただけます。</p>
         </div>
