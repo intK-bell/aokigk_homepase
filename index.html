@@ -479,9 +479,14 @@
       let scrollFrame = 0;
       const updateStage = () => {
         if (!stage.classList.contains('is-scroll-driven')) return;
-        const travel = Math.max(1, stage.offsetHeight - frame.clientHeight);
+        const scrollRoot = document.scrollingElement || document.documentElement;
         const stageTop = stage.getBoundingClientRect().top + window.scrollY;
-        const progress = Math.max(0, Math.min(1, (window.scrollY - stageTop) / travel));
+        const maxScrollY = Math.max(0, scrollRoot.scrollHeight - scrollRoot.clientHeight);
+        const travel = Math.max(1, maxScrollY - stageTop);
+        const atPageBottom = window.scrollY >= maxScrollY - 1;
+        const progress = atPageBottom
+          ? 1
+          : Math.max(0, Math.min(1, (window.scrollY - stageTop) / travel));
         const eased = progress * progress * (3 - 2 * progress);
         header.style.opacity = String(1 - eased);
         header.style.transform = `translate3d(0, ${-100 * eased}%, 0)`;
