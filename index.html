@@ -323,12 +323,11 @@
 
     @media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
       .business-stage.is-scroll-driven {
-        height: calc(100vh + 70vh);
-        height: calc(100svh + 70svh);
+        --stable-stage-travel: 70svh;
+        height: calc(var(--visible-stage-height, 100svh) + var(--stable-stage-travel));
       }
       .is-scroll-driven .stage-frame {
-        height: 100vh;
-        height: 100svh;
+        height: var(--visible-stage-height, 100svh);
       }
       .is-scroll-driven .stage-content { width: min(100% - 40px, var(--content)); }
       .is-scroll-driven .business-cards-wrapper { top: calc(50% - 45px); }
@@ -340,8 +339,7 @@
         border-radius: 14px;
       }
       .is-scroll-driven .business-card.is-active {
-        flex-basis: min(450px, max(300px, calc(100vh - 264px)));
-        flex-basis: min(450px, max(300px, calc(100svh - 264px)));
+        flex-basis: min(450px, max(300px, calc(var(--visible-stage-height, 100svh) - 264px)));
         border-radius: 22px;
       }
       .is-scroll-driven .card-vertical { left: 52px; font-size: 11px; }
@@ -482,7 +480,8 @@
         const scrollRoot = document.scrollingElement || document.documentElement;
         const stageTop = stage.getBoundingClientRect().top + window.scrollY;
         const maxScrollY = Math.max(0, scrollRoot.scrollHeight - scrollRoot.clientHeight);
-        const travel = Math.max(1, maxScrollY - stageTop);
+        const visibleHeight = parseFloat(stage.style.getPropertyValue('--visible-stage-height')) || frame.clientHeight;
+        const travel = Math.max(1, stage.offsetHeight - visibleHeight);
         const atPageBottom = window.scrollY >= maxScrollY - 1;
         const progress = atPageBottom
           ? 1
@@ -507,6 +506,7 @@
       };
       const resetStage = () => {
         stage.classList.remove('is-scroll-driven');
+        stage.style.removeProperty('--visible-stage-height');
         header.removeAttribute('style');
         header.inert = false;
         intro.removeAttribute('style');
@@ -515,6 +515,12 @@
         cardsWrapper.inert = false;
       };
       const refreshStage = () => {
+        if (window.matchMedia('(max-width: 700px)').matches) {
+          const visibleHeight = window.visualViewport?.height || window.innerHeight;
+          stage.style.setProperty('--visible-stage-height', `${visibleHeight}px`);
+        } else {
+          stage.style.removeProperty('--visible-stage-height');
+        }
         stage.classList.add('is-scroll-driven');
         const verticalMargins = window.matchMedia('(max-width: 700px)').matches ? 24 : 0;
         if (businesses.scrollHeight + stageFooter.offsetHeight + verticalMargins > frame.clientHeight) {
@@ -525,7 +531,7 @@
       };
       window.addEventListener('scroll', scheduleStageUpdate, { passive: true });
       window.addEventListener('resize', refreshStage);
-      window.visualViewport?.addEventListener('resize', scheduleStageUpdate, { passive: true });
+      window.visualViewport?.addEventListener('resize', refreshStage);
       refreshStage();
     }
   </script>
