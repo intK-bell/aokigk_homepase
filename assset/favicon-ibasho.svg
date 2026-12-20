@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">居場所マップ</title>
+  <desc id="desc">地図ピンと地域の人々を表すイラスト</desc>
+  <path d="M70 394c56-30 113-45 171-45 76 0 136 19 201 45" fill="none" stroke="#48bfa8" stroke-width="40" stroke-linecap="round"/>
+  <path d="M256 84c-65 0-116 51-116 116 0 87 116 216 116 216s116-129 116-216c0-65-51-116-116-116Z" fill="#ff6856"/>
+  <circle cx="256" cy="198" r="40" fill="#fff"/>
+  <circle cx="148" cy="247" r="31" fill="#16a6c1"/>
+  <path d="M99 330c0-45 21-70 49-70s49 25 49 70" fill="#16a6c1" stroke="#fff" stroke-width="14" stroke-linecap="round"/>
+  <circle cx="364" cy="274" r="31" fill="#ffb42d"/>
+  <path d="M315 357c0-45 21-70 49-70s49 25 49 70" fill="#ffb42d" stroke="#fff" stroke-width="14" stroke-linecap="round"/>
+  <circle cx="256" cy="385" r="24" fill="#168f78"/>
+</svg>
